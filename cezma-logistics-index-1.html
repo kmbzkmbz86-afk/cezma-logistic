@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#092b52">
+<title>CEZMA LOGISTICS</title>
+<style>
+:root{--navy:#092b52;--blue:#1479c9;--pale:#eef5fb;--ink:#172536}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:linear-gradient(135deg,#071f3d,#1266a8);color:white;padding:25px 20px 30px;border-radius:0 0 24px 24px}
+.brand{font-size:25px;font-weight:800;letter-spacing:.4px}.sub{opacity:.85;margin-top:7px;font-size:13px}
+main{max-width:680px;margin:18px auto;padding:0 14px}
+.card{background:white;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 5px 20px #102d4b0d}
+h2{font-size:18px;margin:0 0 15px;color:var(--navy)}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+input,select{width:100%;padding:13px;border:1px solid #d8e1eb;border-radius:10px;background:white;font:inherit;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:11px;padding:14px 18px;background:var(--blue);color:white;font:700 15px Tahoma;cursor:pointer;width:100%;margin-top:16px}
+.price{background:var(--pale);padding:15px;border-radius:12px;margin-top:14px}
+.amount{font-size:28px;font-weight:800;color:var(--navy);margin-top:5px}
+.note{font-size:12px;color:#64748b;line-height:1.7;margin-top:10px}
+.pill{display:inline-block;background:#d9ecfb;color:#07518c;border-radius:20px;padding:6px 10px;font-size:12px;font-weight:bold}
+footer{text-align:center;color:#64748b;font-size:12px;padding:15px}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand">CEZMA LOGISTICS</div><div class="sub">خدمات النقل المبرد • حجز ومتابعة الرحلات</div></header>
+<main>
+<section class="card">
+<span class="pill">نظام حجز العملاء</span>
+<h2 style="margin-top:13px">احجز رحلة نقل مبرد</h2>
+<form id="booking">
+<label for="customer">اسم العميل</label><input id="customer" required placeholder="اكتب اسمك">
+<div class="grid">
+<div><label for="phone">رقم الموبايل</label><input id="phone" required inputmode="tel" placeholder="01xxxxxxxxx"></div>
+<div><label for="weight">الحمولة (طن)</label><input id="weight" type="number" min=".1" max="1.5" step=".1" value="1.5" required></div>
+</div>
+<label for="from">مكان التحميل</label><input id="from" required placeholder="المحافظة / العنوان">
+<label for="to">مكان التسليم</label><input id="to" required placeholder="المحافظة / العنوان">
+<div class="grid">
+<div><label for="km">المسافة التقديرية (كم)</label><input id="km" type="number" min="1" step="1" required placeholder="مثال: 100"></div>
+<div><label for="date">تاريخ الرحلة</label><input id="date" type="date" required></div>
+</div>
+<label for="pay">طريقة الدفع</label><select id="pay"><option>نقدًا</option><option>دفع إلكتروني (يُنسّق لاحقًا)</option></select>
+<div class="price"><div>السعر التقديري — 20 جنيه لكل كيلومتر</div><div class="amount" id="total">— جنيه</div><div class="note">السعر تقديري حسب المسافة المدخلة، ويحتاج تأكيد الشركة قبل اعتماد الحجز.</div></div>
+<button type="button" id="calc">احسب السعر</button>
+<button type="submit">إرسال طلب الحجز عبر واتساب</button>
+</form>
+</section>
+<section class="card"><h2>معلومات الخدمة</h2><div>سيارة نقل مبرد • حمولة تشغيلية حتى 1.5 طن</div><div class="note">هذا إصدار تجريبي لواجهة الحجز وحساب السعر. تسجيل الدخول الفعلي، الدفع الإلكتروني، وتتبع السيارة تحتاج ربطًا بخادم وخدمات خارجية قبل الإطلاق.</div></section>
+</main>
+<footer>CEZMA LOGISTICS</footer>
+<script>
+const km=document.getElementById('km'),total=document.getElementById('total');
+function calc(){const n=Number(km.value);total.textContent=n>0?(n*20).toLocaleString('en-US')+' جنيه':'— جنيه';}
+document.getElementById('calc').addEventListener('click',calc);km.addEventListener('input',calc);
+document.getElementById('booking').addEventListener('submit',e=>{
+ e.preventDefault();calc();
+ const v=id=>document.getElementById(id).value;
+ const msg=`طلب حجز جديد - CEZMA LOGISTICS\nالاسم: ${v('customer')}\nالموبايل: ${v('phone')}\nمن: ${v('from')}\nإلى: ${v('to')}\nالمسافة: ${v('km')} كم\nالحمولة: ${v('weight')} طن\nالتاريخ: ${v('date')}\nالدفع: ${v('pay')}\nالسعر التقديري: ${Number(v('km'))*20} جنيه`;
+ window.open('https://wa.me/201122374774?text='+encodeURIComponent(msg),'_blank');
+});
+</script>
+</body>
+</html>
