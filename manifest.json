@@ -1,0 +1,19 @@
+{
+  "name": "CEZMA LOGISTICS",
+  "short_name": "CEZMA",
+  "description": "خدمات النقل المبرد وحجز الرحلات",
+  "start_url": "/cezma-logistic/",
+  "scope": "/cezma-logistic/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b2c4d",
+  "theme_color": "#0b2c4d",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
